@@ -5,99 +5,99 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>เบิก–คืนสินค้า</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;700&family=Prompt:wght@600&display=swap" rel="stylesheet">
 <style>
-/* ใบเบิกคลังสินค้าในมือถือ: ขาว + เขียวมรกต (เบิก/อนุมัติ) + ชมพู (คืน/นอกชั้น) + ดำ */
-:root{--bg:#fff;--ink:#0b0b0b;--mute:#5b6660;--em:#00a86b;--emd:#007a4e;--pk:#ffd6e0;--pki:#5a1024;--line:#e3e8e5;--soft:#f3f7f5;--red:#c62828;--amb:#fff3c4}
-@media(prefers-color-scheme:dark){:root{--bg:#04140d;--ink:#eef6f1;--mute:#9fb3a8;--line:#1d3a2d;--soft:#0b2a1d;--emd:#3fd39a;--red:#ff8a80}}
+/* ใบเบิกคลังในมือถือ: ขาว + เขียวมรกต (เบิก/อนุมัติ) + ชมพูคอรัล (คืน/ยืม) + ดำอมเขียว */
+:root{--bg:#fff;--ink:#0f1f19;--mute:#5b6b64;--em:#00a36a;--emd:#007a4e;--pk:#ffe1e7;--pki:#b0234a;--coral:#e8506f;--line:#e3e8e5;--soft:#f3f7f5;--red:#c62828;--amb:#fff3c4}
+@media(prefers-color-scheme:dark){:root{--bg:#04140d;--ink:#eef6f1;--mute:#9fb3a8;--line:#1d3a2d;--soft:#0b2a1d;--emd:#3fd39a;--red:#ff8a80;--pk:#4a2430;--pki:#ffc2d1}}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Anuphan',system-ui,sans-serif;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+h1,h2,.pf{font-family:'Prompt','Anuphan',sans-serif;font-weight:600}
 button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
 button{cursor:pointer}
 input,select,textarea{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--soft);min-height:48px}
 textarea{min-height:70px;resize:vertical}
 label{display:block;font-size:14px;font-weight:700;margin:14px 0 6px}
-.wrap{max-width:640px;margin:0 auto;padding:0 16px}
+.wrap{max-width:680px;margin:0 auto;padding:0 16px}
 .muted{color:var(--mute)}.small{font-size:13px}.num{font-variant-numeric:tabular-nums;white-space:nowrap}
 .hidden{display:none!important}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
-/* header */
-.top{background:linear-gradient(135deg,#00a86b,#00694a);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 0 16px}
+.top{background:linear-gradient(135deg,#12c285,#00694a);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 0 16px}
 .top .wrap{display:flex;align-items:center;gap:12px}
 .top img{width:44px;height:44px;border-radius:50%;background:#fff3;object-fit:cover}
-.top h1{margin:0;font-size:20px;line-height:1.2}
-.top .r{font-size:13px;opacity:.85}
+.top h1{margin:0;font-size:20px;line-height:1.2}.top .r{font-size:13px;opacity:.85}
 
-/* bottom nav */
 .nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:10}
-.nav button{flex:1;border:0;background:none;padding:8px 2px 6px;font-size:12px;font-weight:700;color:var(--mute);min-height:60px;position:relative}
+.nav button{flex:1;border:0;background:none;padding:8px 0 6px;font-size:11.5px;font-weight:700;color:var(--mute);min-height:60px;position:relative}
 .nav button span{display:block;font-size:20px;line-height:1.2}
 .nav button.on{color:var(--emd)}
-.nav .bd{position:absolute;top:4px;left:55%;background:var(--red);color:#fff;border-radius:10px;font-size:11px;padding:0 6px;min-width:18px}
+.nav .bd{position:absolute;top:4px;left:56%;background:var(--red);color:#fff;border-radius:10px;font-size:11px;padding:0 6px;min-width:18px}
 
-/* common */
 h2{font-size:22px;margin:18px 0 4px}
 .card{border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0;background:var(--bg)}
 .card.hl{border:2px solid var(--em)}
 .row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
 .tag{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
-.t-out{background:var(--em);color:#fff}.t-in{background:var(--pk);color:var(--pki)}
-.s-pending{background:var(--amb);color:#6b4e00}.s-approved{background:#dbeafe;color:#1e3a8a}.s-done{background:#d7f5e6;color:#00553a}.s-rejected,.s-cancelled{background:#ffe0e0;color:#8a1010}
+.t-out{background:var(--em);color:#fff}.t-in{background:var(--pk);color:var(--pki)}.t-move{background:#e0e7ff;color:#3730a3}
+.s-pending{background:var(--amb);color:#6b4e00}.s-done{background:#d7f5e6;color:#00553a}.s-rejected,.s-cancelled{background:#ffe0e0;color:#8a1010}
 .loc{display:inline-block;padding:0 7px;border:1.5px solid currentColor;border-radius:6px;font-size:12px;font-weight:700;white-space:nowrap}
 ul.lines{list-style:none;margin:8px 0;padding:0;border-top:1px dashed var(--line)}
-ul.lines li{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px dashed var(--line)}
+ul.lines li{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px dashed var(--line);align-items:center}
 .btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;border:0;border-radius:14px;padding:14px;font-weight:700;min-height:52px;font-size:17px;text-decoration:none}
 .b-ink{background:var(--ink);color:var(--bg)}.b-em{background:var(--em);color:#fff}.b-pk{background:var(--pk);color:var(--pki)}
 .b-soft{background:var(--soft);color:var(--ink);border:1.5px solid var(--line)}.b-no{background:var(--soft);color:var(--red);border:1.5px solid currentColor}
-.btn:disabled{opacity:.5}
+.btn:disabled{opacity:.45}
 .two{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin-top:10px}
 .empty{text-align:center;padding:36px 12px;color:var(--mute);border:1.5px dashed var(--line);border-radius:16px;margin-top:14px}
 .seg{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--ink);border-radius:12px;overflow:hidden;margin:16px 0 4px}
 .seg button{border:0;background:none;padding:12px;font-weight:700;min-height:50px}
-.seg button.on.o{background:var(--em);color:#fff}.seg button.on.i{background:var(--pk);color:var(--pki)}
+.seg button.on.o{background:var(--em);color:#fff}.seg button.on.i{background:var(--coral);color:#fff}
 .photo{width:100%;border-radius:12px;display:block;margin-top:8px}
+.th{width:52px;height:52px;border-radius:10px;object-fit:cover;background:var(--soft);flex:none;display:grid;place-items:center;font-size:22px;overflow:hidden}
+.th.lg{width:96px;height:96px;font-size:40px}
+.prod{display:flex;gap:12px;align-items:center;text-align:left}
+.prod .nm{font-weight:700;line-height:1.3}.prod .md{font-size:13px;color:var(--mute)}
 
-/* picker */
 .res{border:1px solid var(--line);border-radius:12px;margin-top:6px;overflow:hidden}
-.res button{display:block;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);background:var(--bg);padding:10px 12px;min-height:52px}
-.res button:last-child{border-bottom:0}
+.res button{display:block;width:100%;border:0;border-bottom:1px solid var(--line);background:var(--bg);padding:10px 12px;min-height:64px}
+.res button:last-child{border-bottom:0}.res button:disabled{opacity:.5}
 .pick{background:var(--soft);border-radius:14px;padding:14px;margin-top:10px}
+.qty{display:grid;grid-template-columns:56px 1fr 56px;gap:8px;margin-top:12px}
+.qty button{border:1.5px solid var(--line);border-radius:12px;background:var(--bg);font-size:22px;font-weight:700;min-height:52px}
+.qty input{text-align:center;font-weight:700;font-size:20px}
+.cart .x{border:0;background:none;color:var(--red);font-size:22px;min-width:44px;min-height:44px}
+.stat{display:flex;gap:14px;font-size:14px;margin-top:6px}.stat b{font-size:17px}
+
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.chip{border:2px solid var(--line);background:var(--bg);border-radius:12px;padding:8px 12px;font-weight:700;min-height:48px;text-align:left}
-.chip small{display:block;font-weight:500;color:var(--mute);font-size:12px}
-.chip.on{border-color:var(--em);background:#d7f5e6;color:#00553a}.chip:disabled{opacity:.4}
-.qty{display:grid;grid-template-columns:52px 1fr 52px 90px;gap:8px;margin-top:10px}
-.qty button{border:1.5px solid var(--line);border-radius:12px;background:var(--bg);font-size:22px;font-weight:700}
-.qty input{text-align:center;font-weight:700}
-.cart li{align-items:center}.cart .x{border:0;background:none;color:var(--red);font-size:22px;min-width:44px;min-height:44px}
-.mine-box{background:var(--pk);color:var(--pki);border-radius:14px;padding:12px;margin-top:12px}
-.mine-box button{background:#fff;color:var(--pki);border:0;border-radius:10px;padding:6px 12px;font-weight:700;min-height:40px}
-
-/* stock */
-.srow{border-bottom:1px solid var(--line)}
-.srow summary{list-style:none;padding:12px 2px;display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;cursor:pointer}
-.srow summary::-webkit-details-marker{display:none}
-.srow.out summary{box-shadow:inset 4px 0 0 #ff6f8f;padding-left:12px}
-.big{font-size:20px;font-weight:700;text-align:right;line-height:1.1}.big small{display:block;font-size:11px;font-weight:500;color:var(--mute)}
-.pinkt{color:#c2185b}
-.lc{display:inline-flex;gap:4px;align-items:center;font-size:12px;margin:4px 6px 0 0;padding:1px 6px;border-radius:6px;background:var(--soft)}
-.lc.lack{background:var(--pk);color:var(--pki)}
-.open{background:var(--soft);border-radius:12px;padding:10px 12px;margin:0 0 12px;font-size:14px}
-.open div{padding:6px 0;border-bottom:1px dashed var(--line)}.open div:last-child{border:0}
-.tog{display:flex;align-items:center;gap:8px;font-weight:700;margin:10px 0;min-height:44px}.tog input{width:22px;min-height:22px}
-
+.chip{border:2px solid var(--line);background:var(--bg);border-radius:12px;padding:8px 12px;font-weight:700;min-height:46px}
+.chip.on{border-color:var(--em);background:#d7f5e6;color:#00553a}.chip.bad.on{border-color:var(--red);background:#ffe0e0;color:#8a1010}
 .al{border-top:1px dashed var(--line);padding-top:10px;margin-top:10px}
 .alr{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px}
-.st{display:inline-flex;align-items:center;gap:10px}.st b{min-width:28px;text-align:center;font-size:18px}
+.st{display:inline-flex;align-items:center;gap:10px}.st b{min-width:30px;text-align:center;font-size:18px}
 .st button{width:44px;height:44px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);font-size:20px;font-weight:700}
-.addl{border:1.5px solid var(--line);border-radius:12px;padding:0 14px;min-height:44px;font-weight:700;white-space:nowrap}
+.addl{border:1.5px solid var(--line);border-radius:12px;padding:0 14px;min-height:46px;font-weight:700;white-space:nowrap;background:var(--soft)}
 .okc{color:var(--emd);font-weight:700}.warn{color:#b26a00;font-weight:700}
-.chip.bad.on{border-color:var(--red);background:#ffe0e0;color:#8a1010}
-.work textarea{margin-top:8px}
-/* overlay / toast */
+
+.srow{border-bottom:1px solid var(--line)}
+.srow summary{list-style:none;padding:12px 2px;display:grid;grid-template-columns:auto 1fr auto auto;gap:12px;align-items:center;cursor:pointer}
+.srow summary::-webkit-details-marker{display:none}
+.srow.out summary{box-shadow:inset 4px 0 0 var(--coral);padding-left:10px}
+.big{font-size:20px;font-weight:700;text-align:right;line-height:1.1;min-width:52px}.big small{display:block;font-size:11px;font-weight:500;color:var(--mute)}
+.coral{color:var(--coral)}
+.det{background:var(--soft);border-radius:12px;padding:10px 12px;margin:0 0 12px;font-size:14px}
+.det .ln{padding:7px 0;border-bottom:1px dashed var(--line)}.det .ln:last-child{border:0}
+.det h4{margin:10px 0 2px;font-size:13px;color:var(--mute)}
+.tog{display:flex;align-items:center;gap:8px;font-weight:700;margin:10px 0;min-height:44px}.tog input{width:22px;min-height:22px}
+.mini{border:1.5px solid var(--line);background:var(--bg);border-radius:10px;padding:6px 12px;font-weight:700;min-height:40px;font-size:14px}
+.hrow{padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.opt{display:inline-flex;align-items:center;gap:4px;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:4px 4px 4px 12px;margin:4px 4px 0 0}
+.opt button{border:0;background:none;color:var(--red);font-size:18px;min-width:32px;min-height:32px}
+
 .ov{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:50;padding:24px;text-align:center}
 .spin{width:40px;height:40px;border:4px solid var(--line);border-top-color:var(--em);border-radius:50%;animation:sp 1s linear infinite}@keyframes sp{to{transform:rotate(360deg)}}
+.sheet{position:fixed;inset:0;background:rgba(0,20,12,.55);display:flex;align-items:flex-end;z-index:40}
+.sheet>div{background:var(--bg);border-radius:20px 20px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom));width:100%;max-height:90vh;overflow:auto}
 .toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;font-weight:700;z-index:60;opacity:0;pointer-events:none;transition:opacity .2s;max-width:90vw;text-align:center}
 .toast.on{opacity:1}
 </style>
@@ -106,63 +106,71 @@ ul.lines li{display:flex;justify-content:space-between;gap:8px;padding:7px 0;bor
 
 <div class="ov" id="loading"><div class="spin"></div><div class="muted" id="loadMsg">กำลังเชื่อมต่อ LINE…</div></div>
 
-<!-- ลงทะเบียนครั้งแรก -->
 <section id="reg" class="hidden">
   <div class="top"><div class="wrap"><img id="regPic" alt=""><div><h1>ลงทะเบียนครั้งแรก</h1><div class="r">ทำครั้งเดียว ครั้งต่อไปเข้าใช้ได้ทันที</div></div></div></div>
   <form class="wrap" id="regForm" autocomplete="on">
     <label for="rName">ชื่อ-นามสกุล *</label><input id="rName" required autocomplete="name">
-    <label for="rEmp">รหัสพนักงาน</label><input id="rEmp">
-    <label for="rTeam">ทีม / แผนก</label><input id="rTeam" placeholder="เช่น Sales Modern Trade">
+    <label for="rNick">ชื่อเล่น *</label><input id="rNick" required placeholder="ใช้แสดงในใบเบิกและรูปถ่าย">
+    <label for="rTeam">ทีม / แผนก *</label><select id="rTeam" required></select>
     <label for="rMail">อีเมล (สำหรับผู้อนุมัติ ใช้รับแจ้งเตือน)</label><input id="rMail" type="email" autocomplete="email">
-    <p class="small muted">ระบบจะเก็บ LINE ID, ชื่อ และรูปโปรไฟล์ LINE ของคุณไว้ เพื่อระบุตัวผู้เบิก–คืนสินค้า</p>
+    <p class="small muted">ระบบเก็บ LINE ID ชื่อ และรูปโปรไฟล์ LINE ของคุณไว้ เพื่อระบุตัวผู้เบิก–คืนสินค้า</p>
     <button class="btn b-ink" id="rGo">ลงทะเบียน</button>
   </form>
 </section>
 
 <section id="wait" class="ov hidden"><div style="font-size:48px">⏳</div><h2>รอแอดมินยืนยันสิทธิ์</h2><p class="muted" id="waitMsg">ลงทะเบียนเรียบร้อย เมื่อแอดมินยืนยันแล้วกดเมนูอีกครั้งเพื่อเริ่มใช้งาน</p><button class="btn b-soft" style="max-width:260px" onclick="location.reload()">ลองอีกครั้ง</button></section>
 
-<!-- แอปหลัก -->
 <div id="app" class="hidden">
   <div class="top"><div class="wrap"><img id="mePic" alt=""><div><h1 id="meName"></h1><div class="r" id="meRole"></div></div></div></div>
 
-  <!-- เบิก / คืน -->
   <main class="wrap view" id="v-new">
     <div class="seg"><button class="o on" data-t="out">📤 เบิกสินค้า</button><button class="i" data-t="in">📥 คืนสินค้า</button></div>
-    <div id="myOpen"></div>
-    <label for="q">ค้นหาสินค้า</label>
-    <input id="q" type="search" placeholder="พิมพ์รหัส หรือชื่อสินค้า" autocomplete="off">
-    <div id="res"></div>
-    <div id="pick"></div>
-    <div id="cartBox"></div>
+    <div id="outBox">
+      <label for="q">ค้นหาสินค้า</label>
+      <input id="q" type="search" placeholder="พิมพ์ชื่อ รุ่น หรือรหัสสินค้า" autocomplete="off">
+      <div id="res"></div><div id="pick"></div><div id="cartBox"></div>
+    </div>
+    <div id="inBox" class="hidden"></div>
   </main>
 
-  <!-- ใบของฉัน -->
-  <main class="wrap view hidden" id="v-mine"><h2>ใบของฉัน</h2><p class="small muted">ดูสถานะคำขอ ชั้นที่คลังหยิบ/เก็บ และรูปถ่ายของแต่ละใบ</p><div id="mineList"></div></main>
+  <main class="wrap view hidden" id="v-mine"><h2>ใบของฉัน</h2><div id="mineList"></div></main>
 
-  <!-- สต็อก -->
   <main class="wrap view hidden" id="v-stock">
-    <h2>สต็อกตามชั้น</h2>
-    <input id="sq" type="search" placeholder="ค้นหา รหัส / ชื่อ / ชั้น / ผู้เบิก">
-    <label class="tog"><input type="checkbox" id="sOut"> เฉพาะที่มีของอยู่นอกชั้น</label>
-    <div class="row small muted" style="padding:0 2px"><span>สินค้า · ชั้น (บนชั้น/ในไฟล์)</span><span>นอกชั้น · บนชั้น</span></div>
+    <h2>สต็อกสินค้า</h2>
+    <input id="sq" type="search" placeholder="ค้นหา ชื่อ / รุ่น / รหัส / ชื่อคนยืม">
+    <label class="tog"><input type="checkbox" id="sOut"> เฉพาะที่มีคนยืมอยู่</label>
     <div id="stockList"></div>
   </main>
 
-  <!-- รออนุมัติ -->
-  <main class="wrap view hidden" id="v-approve"><h2>รออนุมัติ</h2><div id="apprList"></div></main>
+  <main class="wrap view hidden" id="v-approve"><h2>รอดำเนินการ</h2><div id="apprList"></div></main>
 
-  <!-- ผู้ใช้ -->
-  <main class="wrap view hidden" id="v-admin"><h2>จัดการผู้ใช้</h2><p class="small muted">ยืนยันสิทธิ์คนที่ลงทะเบียนใหม่ และกำหนดว่าใครเป็นผู้อนุมัติ</p><div id="userList"></div></main>
+  <main class="wrap view hidden" id="v-history">
+    <h2>ประวัติการเบิก–คืน</h2>
+    <input id="hq" type="search" placeholder="พิมพ์ชื่อสินค้า / รุ่น / รหัส / ชื่อคน">
+    <div class="chips" id="hType"><button class="chip on" data-h="">ทั้งหมด</button><button class="chip" data-h="out">ยืม</button><button class="chip" data-h="in">คืน</button><button class="chip" data-h="move">โอนย้าย</button><button class="chip" data-h="rejected">ไม่อนุมัติ</button></div>
+    <div id="histList"></div>
+  </main>
+
+  <main class="wrap view hidden" id="v-admin">
+    <h2>ตั้งค่า dropdown</h2>
+    <label>ทีม / แผนก</label><div id="optTeam"></div>
+    <div class="alr"><input id="newTeam" placeholder="เพิ่มทีม / แผนก"><button class="addl" data-addopt="team">เพิ่ม</button></div>
+    <label>เบิกไปไหน</label><div id="optDest"></div>
+    <div class="alr"><input id="newDest" placeholder="เพิ่มตัวเลือก"><button class="addl" data-addopt="dest">เพิ่ม</button></div>
+    <h2 style="margin-top:28px">ผู้ใช้</h2><p class="small muted">ยืนยันสิทธิ์คนที่ลงทะเบียนใหม่ และกำหนดผู้อนุมัติ</p><div id="userList"></div>
+  </main>
 
   <nav class="nav" id="nav">
     <button data-v="new" class="on"><span>📦</span>เบิก/คืน</button>
     <button data-v="mine"><span>🧾</span>ใบของฉัน<b class="bd hidden" id="bdMine"></b></button>
     <button data-v="stock"><span>🗄️</span>สต็อก</button>
     <button data-v="approve" class="hidden" id="navAppr"><span>✅</span>อนุมัติ<b class="bd hidden" id="bdAppr"></b></button>
-    <button data-v="admin" class="hidden" id="navAdmin"><span>👥</span>ผู้ใช้</button>
+    <button data-v="history" class="hidden" id="navHist"><span>🕘</span>ประวัติ</button>
+    <button data-v="admin" class="hidden" id="navAdmin"><span>⚙️</span>ตั้งค่า</button>
   </nav>
 </div>
 <input type="file" id="cam" accept="image/*" capture="environment" class="hidden">
+<div id="sheet" class="sheet hidden"><div id="sheetBody"></div></div>
 <div class="toast" id="toast"></div>
 
 <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
@@ -180,30 +188,45 @@ const pad = n => String(n).padStart(2,'0');
 const r3 = n => Math.round(n * 1000) / 1000;
 const today = () => { const d = new Date(); return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); };
 const thDate = s => { if(!s) return ''; const [y,m,d] = String(s).split('-').map(Number); return d+' '+TM[m-1]+' '+pad((y+543)%100); };
-const stamp = () => { const d = new Date(); return d.getDate()+' '+TM[d.getMonth()]+' '+(d.getFullYear()+543)+' '+pad(d.getHours())+':'+pad(d.getMinutes()); };
-const TL = {out:'เบิก', in:'คืน'};
-const SL = {pending:'รอดำเนินการ', done:'เสร็จสิ้น', rejected:'ไม่อนุมัติ', cancelled:'ยกเลิก', approved:'อนุมัติแล้ว'};
-const COND = {ok:'สมบูรณ์', damaged:'ชำรุด / เสียหาย', incomplete:'ไม่ครบ / ขาดอุปกรณ์'};
-const ERR = {NOT_ACTIVE:'บัญชียังไม่ได้รับการยืนยัน', FORBIDDEN:'ไม่มีสิทธิ์ทำรายการนี้', TOKEN_INVALID:'การเชื่อมต่อ LINE หมดอายุ', UNKNOWN_ACTION:'ระบบไม่รู้จักคำสั่ง'};
+const thTime = t => { if(!t) return ''; const d = new Date(+t); return d.getDate()+' '+TM[d.getMonth()]+' '+pad((d.getFullYear()+543)%100)+' '+pad(d.getHours())+':'+pad(d.getMinutes()); };
+const stamp = () => thTime(Date.now());
+const TL = {out:'ยืม', in:'คืน', move:'โอนย้าย'};
+const SL = {pending:'รอดำเนินการ', done:'เสร็จสิ้น', rejected:'ไม่อนุมัติ', cancelled:'ยกเลิก'};
+const COND = {ok:'สมบูรณ์', damaged:'ชำรุด / เสียหาย', incomplete:'ชิ้นส่วนขาดหาย'};
+const ERR = {NOT_ACTIVE:'บัญชียังไม่ได้รับการยืนยัน', FORBIDDEN:'ไม่มีสิทธิ์ทำรายการนี้', UNKNOWN_ACTION:'ระบบไม่รู้จักคำสั่ง (อัปเดต Apps Script แล้วหรือยัง?)'};
 const toast = t => { const e = $('#toast'); e.textContent = t; e.classList.add('on'); clearTimeout(e._t); e._t = setTimeout(() => e.classList.remove('on'), 3200); };
 const show = (id, on) => $(id).classList.toggle('hidden', !on);
-const thumb = url => { const m = String(url||'').match(/\/d\/([\w-]+)/); return m ? 'https://drive.google.com/thumbnail?id='+m[1]+'&sz=w800' : ''; };
-const keyOf = i => String(i.sku||'').trim() || '#'+String(i.name||'').trim().toLowerCase();
+const driveId = u => (String(u||'').match(/(?:\/d\/|[?&]id=)([\w-]{20,})/) || [])[1];
+const thumb = (u, w = 800) => { const id = driveId(u); return id ? `https://drive.google.com/thumbnail?id=${id}&sz=w${w}` : (/^https:\/\//.test(u||'') ? u : ''); };
 const store = {get(k){try{return localStorage.getItem(k)}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const nm = (n, m) => esc(n) + (m ? ` <span class="muted small">${esc(m)}</span>` : '');
+const img = (s, cls = 'th') => { const u = thumb(s && s.image, 200); return u ? `<img class="${cls}" src="${esc(u)}" alt="" loading="lazy">` : `<span class="${cls}">📦</span>`; };
 
-let ME = null, PROFILE = null, APPROVERS = [], STOCK = [], MINE = [], PEND = [];
-let type = 'out', cart = [], retried = false;
+let ME = null, PROFILE = null, OPT = {team:[], dest:[]}, STOCK = [], MINE = {reqs:[], open:[]}, PEND = [], HIST = null;
+let type = 'out', cart = [], retDoc = null;
+const isAppr = () => ME && (ME.role === 'approver' || ME.role === 'admin');
+const isAdmin = () => ME && ME.role === 'admin';
 const stockOf = k => STOCK.find(s => s.key === k);
-const shelfTotal = s => r3(s.locs.reduce((a, l) => a + (l.onShelf || 0), 0));
-const inFile = s => s.locs.some(l => l.file !== null);
 
 /* ---------- API ---------- */
 async function api(action, body = {}) {
-  const r = await fetch(API_URL, { method: 'POST', body: JSON.stringify({ action, idToken: liff.getIDToken(), ...body }) });
-  const j = await r.json();
+  const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 30000);
+  let j;
+  try {
+    const r = await fetch(API_URL, { method: 'POST', body: JSON.stringify({ action, idToken: liff.getIDToken(), ...body }), signal: ctl.signal });
+    const txt = await r.text();
+    try { j = JSON.parse(txt); } catch (e) { throw new Error('API ไม่ได้ตอบเป็น JSON — ตรวจ API_URL และการ Deploy (ต้องเป็น "ทุกคน")'); }
+  } catch (e) { throw new Error(e.name === 'AbortError' ? 'เซิร์ฟเวอร์ตอบช้าเกิน 30 วินาที ลองใหม่อีกครั้ง' : e.message); }
+  finally { clearTimeout(t); }
   if (!j.ok) {
-    if (j.error === 'TOKEN_INVALID' && !retried) { retried = true; liff.logout(); liff.login({ redirectUri: location.href }); throw new Error('relogin'); }
-    throw new Error(ERR[j.error] || j.error);
+    const er = String(j.error);
+    if (er.startsWith('TOKEN_INVALID')) {
+      const last = +(store.get('relogin') || 0);
+      if (Date.now() - last > 180000) { store.set('relogin', Date.now()); liff.logout(); liff.login({ redirectUri: location.href }); throw new Error('relogin'); }
+      throw new Error('ยืนยันตัวตน LINE ไม่ผ่าน (' + er.slice(14) + ') — ให้แอดมินรัน checkConfig ใน Apps Script');
+    }
+    if (er.startsWith('CONFIG')) throw new Error('ตั้งค่าระบบไม่ครบ: ' + er.slice(7));
+    throw new Error(ERR[er] || er);
   }
   return j.data;
 }
@@ -215,20 +238,29 @@ async function api(action, body = {}) {
     if (!liff.isLoggedIn()) { liff.login({ redirectUri: location.href }); return; }
     $('#loadMsg').textContent = 'กำลังโหลดข้อมูล…';
     const r = await api('me');
-    PROFILE = r.profile; APPROVERS = r.approvers;
+    store.set('relogin', 0);
+    PROFILE = r.profile; OPT = r.options || OPT;
     if (!r.user) return showReg();
     if (r.user.status !== 'active') { show('#loading', false); show('#wait', true); if (r.user.status === 'disabled') $('#waitMsg').textContent = 'บัญชีนี้ถูกปิดการใช้งาน ติดต่อแอดมิน'; return; }
     ME = r.user; startApp();
-  } catch (e) { if (e.message !== 'relogin') $('#loadMsg').textContent = '⚠️ ' + e.message; }
+  } catch (e) {
+    if (e.message === 'relogin') return;
+    $('#loadMsg').textContent = '⚠️ ' + e.message;
+    document.querySelector('#loading .spin')?.remove();
+    const b = document.createElement('button'); b.className = 'btn b-soft'; b.style.maxWidth = '260px'; b.textContent = 'ลองใหม่';
+    b.onclick = () => { store.set('relogin', 0); location.reload(); }; $('#loading').append(b);
+  }
 })();
 
 function showReg() {
   show('#loading', false); show('#reg', true);
   $('#regPic').src = PROFILE.picture || '';
+  $('#rNick').value = PROFILE.name || '';
+  $('#rTeam').innerHTML = '<option value="">— เลือก —</option>' + OPT.team.map(t => `<option>${esc(t)}</option>`).join('');
   $('#regForm').onsubmit = async e => {
     e.preventDefault(); $('#rGo').disabled = true;
     try {
-      const u = await api('register', { fullName: $('#rName').value, empCode: $('#rEmp').value, team: $('#rTeam').value, email: $('#rMail').value });
+      const u = await api('register', { fullName: $('#rName').value, nickname: $('#rNick').value, team: $('#rTeam').value, email: $('#rMail').value });
       show('#reg', false);
       if (u.status === 'active') { ME = u; startApp(); } else show('#wait', true);
     } catch (err) { toast(err.message); $('#rGo').disabled = false; }
@@ -237,17 +269,19 @@ function showReg() {
 
 function startApp() {
   show('#loading', false); show('#app', true);
-  $('#mePic').src = PROFILE.picture || ''; $('#meName').textContent = ME.fullName;
-  const isAppr = ME.role === 'approver' || ME.role === 'admin';
+  $('#mePic').src = PROFILE.picture || ''; $('#meName').textContent = ME.nickname || ME.fullName;
   $('#meRole').textContent = ({sales:'ผู้เบิก', approver:'ผู้อนุมัติ / คลัง', admin:'แอดมิน'}[ME.role] || '') + (ME.team ? ' · ' + ME.team : '');
-  show('#navAppr', isAppr); show('#navAdmin', ME.role === 'admin');
+  show('#navAppr', isAppr()); show('#navHist', isAppr()); show('#navAdmin', isAdmin());
   document.querySelectorAll('#nav button').forEach(b => b.onclick = () => go(b.dataset.v));
   const p = new URLSearchParams(location.search).get('p');
-  const map = { new:'new', out:'new', return:'new', in:'new', mine:'mine', stock:'stock', approve:'approve', admin:'admin' };
-  if (p === 'return' || p === 'in') setType('in');
-  const v = map[p] && (map[p] !== 'approve' || isAppr) && (map[p] !== 'admin' || ME.role === 'admin') ? map[p] : 'new';
+  const map = { new:'new', out:'new', return:'new', in:'new', mine:'mine', stock:'stock', approve:'approve', history:'history', admin:'admin' };
+  let v = map[p] || 'new';
+  if ((v === 'approve' || v === 'history') && !isAppr()) v = 'new';
+  if (v === 'admin' && !isAdmin()) v = 'new';
   go(v, true);
-  loadStock(); loadMine(); if (isAppr) loadPending(); if (v === 'admin') loadUsers();
+  if (p === 'return' || p === 'in') setType('in'); else renderCart();
+  loadStock(); loadMine(); if (isAppr()) loadPending();
+  if (v === 'history') loadHistory(); if (v === 'admin') loadAdmin();
 }
 
 function go(v, noload) {
@@ -255,217 +289,241 @@ function go(v, noload) {
   document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
   window.scrollTo(0, 0);
   if (noload) return;
-  if (v === 'mine') loadMine(); if (v === 'stock') loadStock(); if (v === 'approve') { loadStock(); loadPending(); } if (v === 'admin') loadUsers();
+  if (v === 'mine' || v === 'new') loadMine(); if (v === 'stock' || v === 'new') loadStock();
+  if (v === 'approve') { loadStock(); loadPending(); } if (v === 'history') loadHistory(); if (v === 'admin') loadAdmin();
 }
 
-/* ---------- โหลดข้อมูล ---------- */
-async function loadStock() { try { STOCK = await api('stock'); renderStock(); renderMyOpen(); search(); if (PEND.length) renderPending(); } catch (e) { toast(e.message); } }
-async function loadMine() { try { MINE = await api('mine'); renderMine(); } catch (e) { toast(e.message); } }
+async function loadStock() { try { STOCK = await api('stock'); renderStock(); search(); if (PEND.length) renderPending(); } catch (e) { toast(e.message); } }
+async function loadMine() { try { MINE = await api('mine'); renderMine(); if (type === 'in') renderReturn(); } catch (e) { toast(e.message); } }
 async function loadPending() { try { PEND = await api('pending'); renderPending(); } catch (e) { toast(e.message); } }
 
-/* ---------- เซลล์: ขอเบิก / ขอคืน (ระบุสินค้า + จำนวน) ---------- */
+/* ---------- เบิก: เลือกสินค้า (จำนวนไม่เกินที่พร้อมเบิก) ---------- */
 function setType(t) {
-  type = t; cart = [];
+  type = t; retDoc = null;
   document.querySelectorAll('.seg button').forEach(b => b.classList.toggle('on', b.dataset.t === t));
-  $('#pick').innerHTML = ''; renderMyOpen(); renderCart(); search();
+  show('#outBox', t === 'out'); show('#inBox', t === 'in');
+  if (t === 'in') renderReturn(); else renderCart();
 }
 document.querySelectorAll('.seg button').forEach(b => b.onclick = () => setType(b.dataset.t));
 
-const myOpen = () => STOCK.flatMap(s => s.open.filter(o => o.requesterId === ME.userId).map(o => ({ s, o })));
-
-function renderMyOpen() {
-  const box = $('#myOpen');
-  if (type !== 'in' || !ME) { box.innerHTML = ''; return; }
-  const list = myOpen();
-  box.innerHTML = list.length ? `<div class="mine-box"><b>ของที่ค้างอยู่กับคุณ</b>${list.map((x, i) => `<div class="row" style="margin-top:8px"><span>${esc(x.s.name)}<br><span class="small">${esc(thDate(x.o.date))} · ${esc(x.o.id)} · ค้าง ${x.o.left} ${esc(x.o.unit || x.s.unit)}</span></span><button data-i="${i}">ขอคืน</button></div>`).join('')}</div>` : '';
-  box.querySelectorAll('button[data-i]').forEach(b => b.onclick = () => { const x = list[+b.dataset.i]; addToCart(x.s, x.o.left, x.o.unit || x.s.unit); });
-}
-
+const inCart = k => cart.filter(c => c.key === k).reduce((a, c) => a + c.qty, 0);
 function search() {
   const q = $('#q').value.trim().toLowerCase(), box = $('#res');
   if (!q) { box.innerHTML = ''; return; }
-  const hits = STOCK.filter(s => (s.sku + ' ' + s.name).toLowerCase().includes(q)).slice(0, 25);
-  box.innerHTML = `<div class="res">${hits.map((s, i) => `<button data-i="${i}"><b>${esc(s.name)}</b><br><span class="small muted">${esc(s.sku || 'ไม่มีรหัส')} · ${inFile(s) ? 'บนชั้น ' + shelfTotal(s) + ' ' + esc(s.unit || '') : 'ไม่มีในไฟล์สต็อก'}</span></button>`).join('')}<button data-free="1"><b>+ ใช้ชื่อ "${esc($('#q').value.trim())}"</b><br><span class="small muted">สินค้าที่ยังไม่มีในไฟล์สต็อก</span></button></div>`;
-  box.querySelectorAll('button').forEach(b => b.onclick = () => {
-    const s = b.dataset.free ? { key: '#' + q, sku: '', name: $('#q').value.trim(), unit: 'ชิ้น', locs: [], open: [], reserved: 0 } : hits[+b.dataset.i];
-    openPick(s); box.innerHTML = ''; $('#q').value = '';
-  });
+  const hits = STOCK.filter(s => s.inFile && (s.sku + ' ' + s.name + ' ' + (s.model || '')).toLowerCase().includes(q)).slice(0, 30);
+  box.innerHTML = hits.length ? `<div class="res">${hits.map((s, i) => `<button data-i="${i}"${s.available - inCart(s.key) > 0 ? '' : ' disabled'}><span class="prod">${img(s)}<span><span class="nm">${esc(s.name)}</span><br><span class="md">${esc(s.model || '')}${s.model && s.sku ? ' · ' : ''}${esc(s.sku)}</span><br><span class="small ${s.available ? 'okc' : 'warn'}">${s.available ? 'พร้อมเบิก ' + s.available + ' ' + esc(s.unit || '') : 'หมด / จองครบแล้ว'}</span></span></span></button>`).join('')}</div>` : '<div class="empty">ไม่พบสินค้า</div>';
+  box.querySelectorAll('button[data-i]').forEach(b => b.onclick = () => { openPick(hits[+b.dataset.i]); box.innerHTML = ''; $('#q').value = ''; });
 }
 $('#q').addEventListener('input', search);
 
 function openPick(s) {
-  const avail = inFile(s) ? r3(shelfTotal(s) - (s.reserved || 0)) : null;
-  $('#pick').innerHTML = `<div class="pick"><div class="row"><b>${esc(s.name)}</b><span class="small muted">${esc(s.sku)}</span></div>
-    <div class="small muted" style="margin-top:4px">${inFile(s) ? `บนชั้นรวม ${shelfTotal(s)}${s.reserved ? ` · มีคนขอเบิกค้างอยู่ ${s.reserved}` : ''} · ${s.locs.map(l => esc(l.loc) + ' ' + (l.onShelf ?? '–')).join(' / ')}` : 'ยังไม่มีในไฟล์สต็อก'}</div>
-    <div class="qty"><button type="button" id="qm">−</button><input id="qv" type="number" inputmode="decimal" min="0.01" step="any" value="1" aria-label="จำนวน"><button type="button" id="qp">+</button><input id="qu" value="${esc(s.unit || 'ชิ้น')}" aria-label="หน่วย"></div>
-    <button class="btn b-em" style="margin-top:10px" id="addIt">เพิ่มลงใบ${TL[type]}</button></div>`;
-  $('#qm').onclick = () => { $('#qv').value = Math.max(1, (+$('#qv').value || 1) - 1); };
-  $('#qp').onclick = () => { $('#qv').value = (+$('#qv').value || 0) + 1; };
+  const max = r3(s.available - inCart(s.key));
+  if (max <= 0) return toast('สินค้านี้ไม่มีพร้อมเบิกแล้ว');
+  $('#pick').innerHTML = `<div class="pick"><div class="prod">${img(s, 'th lg')}<span><span class="nm">${esc(s.name)}</span><br><span class="md">${esc(s.model || '')} ${esc(s.sku)}</span>
+    <div class="stat"><span>ในสต็อก <b>${s.inStock}</b></span>${s.reserved ? `<span>รอจ่าย <b>${s.reserved}</b></span>` : ''}<span class="okc">เบิกได้ <b>${max}</b></span></div></span></div>
+    <div class="qty"><button type="button" id="qm">−</button><input id="qv" type="number" inputmode="numeric" min="1" max="${max}" step="1" value="1" aria-label="จำนวน"><button type="button" id="qp">+</button></div>
+    <div class="small muted" style="text-align:center;margin-top:4px">${esc(s.unit || 'ชิ้น')} · สูงสุด ${max}</div>
+    <button class="btn b-em" style="margin-top:10px" id="addIt">เพิ่มลงใบเบิก</button></div>`;
+  const clamp = () => { let v = Math.round(+$('#qv').value || 1); v = Math.max(1, Math.min(max, v)); $('#qv').value = v; return v; };
+  $('#qv').addEventListener('change', () => { if (+$('#qv').value > max) toast('เบิกได้ไม่เกิน ' + max); clamp(); });
+  $('#qm').onclick = () => { $('#qv').value = (+$('#qv').value || 1) - 1; clamp(); };
+  $('#qp').onclick = () => { if (+$('#qv').value >= max) toast('เบิกได้ไม่เกิน ' + max); $('#qv').value = (+$('#qv').value || 0) + 1; clamp(); };
   $('#addIt').onclick = () => {
-    const q = +$('#qv').value; if (!(q > 0)) return toast('ใส่จำนวนก่อน');
-    const inCart = cart.filter(c => c.key === s.key).reduce((a, c) => a + c.qty, 0);
-    if (type === 'out' && avail !== null && q + inCart > shelfTotal(s)) return toast(`บนชั้นเหลือรวม ${shelfTotal(s)}`);
-    addToCart(s, q, $('#qu').value.trim() || 'ชิ้น'); $('#pick').innerHTML = '';
+    const q = clamp(), ex = cart.find(c => c.key === s.key);
+    if (ex) ex.qty += q; else cart.push({ key: s.key, sku: s.sku, name: s.name, model: s.model, image: s.image, qty: q, unit: s.unit || 'ชิ้น' });
+    $('#pick').innerHTML = ''; renderCart(); toast('เพิ่มแล้ว');
   };
   $('#pick').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
-function addToCart(s, qty, unit) {
-  const ex = cart.find(c => c.key === s.key);
-  if (ex) ex.qty = r3(ex.qty + qty); else cart.push({ key: s.key, sku: s.sku, name: s.name, qty, unit });
-  renderCart(); toast('เพิ่มแล้ว');
-}
-
 function renderCart() {
   const box = $('#cartBox');
-  if (!cart.length) { box.innerHTML = `<div class="empty">ยังไม่มีรายการ — ค้นหาสินค้าด้านบน<br><span class="small">คลังจะเป็นคนเลือกชั้นและถ่ายรูปตอน${type === 'out' ? 'จ่ายของ' : 'รับคืน'}</span></div>`; return; }
-  const last = store.get('appr');
-  box.innerHTML = `<div class="card hl"><b>ใบขอ${TL[type]} (${cart.length} รายการ)</b>
-    <ul class="lines cart">${cart.map((c, i) => `<li><span>${esc(c.name)}</span><span class="num"><b>${c.qty}</b> ${esc(c.unit)} <button class="x" data-i="${i}" aria-label="ลบ">×</button></span></li>`).join('')}</ul>
+  if (!cart.length) { box.innerHTML = '<div class="empty">ยังไม่มีรายการ — ค้นหาสินค้าด้านบน<br><span class="small">คลังจะเลือกชั้นและถ่ายรูปตอนจ่ายของ</span></div>'; return; }
+  const last = store.get('dest');
+  box.innerHTML = `<div class="card hl"><b class="pf">ใบขอเบิก (${cart.length} รายการ)</b>
+    <ul class="lines cart">${cart.map((c, i) => `<li><span class="prod">${img(c)}<span>${nm(c.name, c.model)}</span></span><span class="num"><b>${c.qty}</b> ${esc(c.unit)} <button class="x" data-i="${i}" aria-label="ลบ">×</button></span></li>`).join('')}</ul>
     <label for="fDate">วันที่</label><input type="date" id="fDate" value="${today()}">
-    <label for="fAppr">ผู้อนุมัติ / คลัง</label><select id="fAppr"><option value="">— เลือก —</option>${APPROVERS.map(a => `<option value="${esc(a.userId)}"${a.userId === last ? ' selected' : ''}>${esc(a.fullName)}${a.team ? ' · ' + esc(a.team) : ''}</option>`).join('')}</select>
-    ${type === 'out' ? `<label for="fDest">นำไปไว้ที่ไหน</label><input id="fDest" placeholder="เช่น ร้านลูกค้า ABC, บูธงาน, สตูดิโอ">` : ''}
-    <label for="fNote">หมายเหตุ</label><input id="fNote" placeholder="${type === 'out' ? 'วัตถุประสงค์ / รายละเอียด' : 'เช่น ของมีรอย, อุปกรณ์ไม่ครบ'}">
-    <button class="btn b-ink" style="margin-top:16px" id="send">ส่งขอ${TL[type]}</button></div>`;
-  box.querySelectorAll('.x').forEach(b => b.onclick = () => { cart.splice(+b.dataset.i, 1); renderCart(); });
-  $('#send').onclick = submit;
+    <label for="fDest">เบิกไปไหน *</label><select id="fDest"><option value="">— เลือก —</option>${OPT.dest.map(d => `<option${d === last ? ' selected' : ''}>${esc(d)}</option>`).join('')}</select>
+    <label for="fNote">หมายเหตุ</label><input id="fNote" placeholder="เช่น ชื่อลูกค้า / ชื่องาน">
+    <button class="btn b-ink" style="margin-top:16px" id="send">ส่งขอเบิก</button></div>`;
+  box.querySelectorAll('.x').forEach(b => b.onclick = () => { cart.splice(+b.dataset.i, 1); renderCart(); search(); });
+  $('#send').onclick = async () => {
+    const dest = $('#fDest').value; if (!dest) return toast('เลือก "เบิกไปไหน" ก่อน');
+    store.set('dest', dest); const b = $('#send'); b.disabled = true; b.textContent = 'กำลังส่ง…';
+    try {
+      const r = await api('submit', { date: $('#fDate').value, dest, note: $('#fNote').value, items: cart.map(c => ({ key: c.key, qty: c.qty, name: c.name })) });
+      cart = []; renderCart(); toast('ส่งคำขอแล้ว ✅'); loadStock(); go('mine');
+    } catch (e) { toast(e.message); b.disabled = false; b.textContent = 'ส่งขอเบิก'; }
+  };
 }
 
-async function submit() {
-  const approverId = $('#fAppr').value; if (!approverId) return toast('เลือกผู้อนุมัติก่อน');
-  store.set('appr', approverId); const b = $('#send'); b.disabled = true; b.textContent = 'กำลังส่ง…';
-  try {
-    const r = await api('submit', { type, date: $('#fDate').value, approverId, dest: $('#fDest')?.value || '', note: $('#fNote').value, items: cart });
-    cart = []; renderCart(); toast('ส่งคำขอแล้ว ✅ ' + r.id); loadStock(); go('mine');
-  } catch (e) { toast(e.message); b.disabled = false; b.textContent = 'ส่งขอ' + TL[type]; }
+/* ---------- คืน: เลือกใบเบิกเดิม → ตัดจำนวน → ถ่ายรูป ---------- */
+let retQty = {}, retPhoto = null;
+function renderReturn() {
+  const box = $('#inBox'), docs = MINE.open || [];
+  if (!retDoc) {
+    box.innerHTML = docs.length ? `<p class="small muted" style="margin:12px 0 0">เลือกใบเบิกที่จะคืน คืนบางชิ้นก่อนแล้วค่อยคืนที่เหลือทีหลังได้</p>` + docs.map((d, i) => {
+      const left = d.items.reduce((a, x) => a + x.returnable, 0);
+      return `<div class="card"><div class="row"><b>${esc(thDate(d.date))}</b><span class="tag t-in">ยืมอยู่ ${r3(d.items.reduce((a, x) => a + x.left, 0))}</span></div>
+        <div class="small muted">${esc(d.dest || '')}${d.note ? ' · ' + esc(d.note) : ''}</div>
+        <ul class="lines">${d.items.filter(x => x.left > 0).map(x => `<li><span>${nm(x.name, x.model)}</span><span class="num">ค้าง <b>${x.left}</b>${x.returnable < x.left ? ` <span class="small warn">(รอรับคืน ${r3(x.left - x.returnable)})</span>` : ''}</span></li>`).join('')}</ul>
+        <button class="btn b-pk" data-doc="${i}"${left > 0 ? '' : ' disabled'}>${left > 0 ? 'คืนจากใบนี้' : 'รอคลังรับคืนอยู่'}</button></div>`; }).join('')
+      : '<div class="empty">ไม่มีของที่ยืมค้างอยู่ 🎉</div>';
+    box.querySelectorAll('[data-doc]').forEach(b => b.onclick = () => { retDoc = docs[+b.dataset.doc]; retQty = {}; retDoc.items.forEach(x => { retQty[x.idx] = x.returnable; }); retPhoto = null; renderReturn(); });
+    return;
+  }
+  const d = retDoc, total = Object.values(retQty).reduce((a, b) => a + b, 0);
+  box.innerHTML = `<button class="mini" id="back" style="margin-top:12px">← เลือกใบอื่น</button>
+    <div class="card hl"><b class="pf">คืนของ · ยืมวันที่ ${esc(thDate(d.date))}</b><div class="small muted">${esc(d.dest || '')}</div>
+    ${d.items.filter(x => x.returnable > 0).map(x => `<div class="alr"><span>${nm(x.name, x.model)}<br><span class="small muted">คืนได้ ${x.returnable} ${esc(x.unit)}</span></span>
+      <span class="st"><button data-r="-1" data-x="${x.idx}">−</button><b>${retQty[x.idx]}</b><button data-r="1" data-x="${x.idx}">+</button></span></div>`).join('')}
+    <label>รูปของที่ส่งคืน *</label>
+    <button type="button" class="btn ${retPhoto ? 'b-soft' : 'b-pk'}" id="retCam">${retPhoto ? '📷 ถ่ายใหม่' : '📷 ถ่ายรูปของที่คืน'}</button>${retPhoto ? `<img class="photo" src="${retPhoto}" alt="">` : ''}
+    <label for="rNote">หมายเหตุ</label><input id="rNote" placeholder="เช่น ลูกค้าเปิดใช้งานแล้ว, กล่องยับ">
+    <button class="btn b-ink" style="margin-top:16px" id="rSend"${total > 0 && retPhoto ? '' : ' disabled'}>ส่งขอคืน ${total} ชิ้น</button></div>`;
+  $('#back').onclick = () => { retDoc = null; renderReturn(); };
+  box.querySelectorAll('[data-r]').forEach(b => b.onclick = () => {
+    const x = d.items.find(i => i.idx === +b.dataset.x), v = (retQty[x.idx] || 0) + (+b.dataset.r);
+    if (v < 0 || v > x.returnable) return; retQty[x.idx] = v; renderReturn();
+  });
+  $('#retCam').onclick = () => snap(['คืนโดย: ' + (ME.nickname || ME.fullName), ...d.items.filter(x => retQty[x.idx] > 0).map(x => '• ' + x.name + ' × ' + retQty[x.idx] + ' ' + x.unit)], p => { retPhoto = p; renderReturn(); });
+  $('#rSend').onclick = async () => {
+    const b = $('#rSend'); b.disabled = true; b.textContent = 'กำลังส่ง…';
+    try {
+      await api('submitReturn', { sourceId: d.id, items: Object.entries(retQty).filter(([, q]) => q > 0).map(([srcIdx, qty]) => ({ srcIdx: +srcIdx, qty })), note: $('#rNote').value, photo: retPhoto });
+      retDoc = null; retPhoto = null; toast('ส่งขอคืนแล้ว ✅'); loadMine(); go('mine');
+    } catch (e) { toast(e.message); b.disabled = false; b.textContent = 'ส่งขอคืน'; }
+  };
 }
 
-/* ---------- ถ่ายรูป + ลายน้ำ (แบบ Rider ส่งงาน) ---------- */
-let camCb = null, camLines = [];
+/* ---------- ถ่ายรูป + ลายน้ำ (ชื่อเล่น + รายการละบรรทัด) ---------- */
+let camCb = null, camLines = null;
 function snap(lines, cb) { camLines = lines; camCb = cb; $('#cam').value = ''; $('#cam').click(); }
+function wrap(g, text, maxW) {
+  const seg = window.Intl && Intl.Segmenter ? [...new Intl.Segmenter('th', { granularity: 'word' }).segment(text)].map(x => x.segment) : Array.from(text);
+  const out = []; let cur = '';
+  seg.forEach(w => { if (g.measureText(cur + w).width > maxW && cur) { out.push(cur); cur = '   ' + w.trimStart(); } else cur += w; });
+  if (cur) out.push(cur); return out;
+}
 $('#cam').onchange = async e => {
   const f = e.target.files[0]; if (!f || !camCb) return;
   try {
-    const img = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = URL.createObjectURL(f); });
-    const k = Math.min(1, 1280 / Math.max(img.width, img.height)), W = Math.round(img.width * k), H = Math.round(img.height * k);
+    const im = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = URL.createObjectURL(f); });
+    const k = Math.min(1, 1280 / Math.max(im.width, im.height)), W = Math.round(im.width * k), H = Math.round(im.height * k);
     const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
-    g.drawImage(img, 0, 0, W, H);
-    const fs = Math.max(18, Math.round(W / 34)), lines = [...camLines, '🕒 ' + stamp() + ' · ' + ME.fullName];
-    try { await document.fonts.load(`700 ${fs}px Anuphan`); } catch (e) {}
-    g.font = `700 ${fs}px Anuphan, sans-serif`;
-    const bh = lines.length * fs * 1.45 + fs;
-    g.fillStyle = 'rgba(0,70,60,.78)'; g.fillRect(0, H - bh, W, bh);
-    g.fillStyle = '#fff'; lines.forEach((t, i) => g.fillText(t.length > 70 ? t.slice(0, 68) + '…' : t, fs * .7, H - bh + fs * 1.25 + i * fs * 1.45));
-    camCb(c.toDataURL('image/jpeg', .8));
+    g.drawImage(im, 0, 0, W, H);
+    if (camLines) {
+      try { await document.fonts.load('700 30px Anuphan'); } catch (e) {}
+      const src = [...camLines, '🕒 ' + stamp()];
+      let fs = Math.max(20, Math.round(W / 30)), L;
+      for (;;) { g.font = `700 ${fs}px Anuphan, sans-serif`; L = src.flatMap(t => wrap(g, t, W - fs * 1.4)); if (L.length * fs * 1.45 + fs < H * .5 || fs <= 14) break; fs -= 2; }
+      const bh = L.length * fs * 1.45 + fs;
+      g.fillStyle = 'rgba(0,60,45,.8)'; g.fillRect(0, H - bh, W, bh);
+      g.fillStyle = '#fff'; L.forEach((t, i) => g.fillText(t, fs * .7, H - bh + fs * 1.25 + i * fs * 1.45));
+    }
+    camCb(c.toDataURL('image/jpeg', .82));
   } catch (err) { toast('อ่านรูปไม่ได้ ลองใหม่อีกครั้ง'); }
 };
 
 /* ---------- การ์ดใบ ---------- */
 function slip(r, extra = '') {
-  const moves = r.alloc && r.alloc.length ? r.alloc : null;
-  return `<div class="card"><div class="row"><b>${esc(r.id)}</b><span><span class="tag t-${r.type}">${TL[r.type]}</span> <span class="tag s-${r.status}">${SL[r.status] || r.status}</span></span></div>
-    <div class="small muted">${esc(thDate(r.date))} · ${esc(r.requesterName)} → ${esc(r.approverName)}</div>
-    <ul class="lines">${r.items.map((i, n) => `<li><span>${esc(i.name)}${moves ? '<br>' + moves.filter(a => a.idx === n || (a.idx === undefined && a.name === i.name)).map(a => `<span class="loc">${esc(a.loc)}</span> ${a.qty}`).join(' ') : ''}</span><span class="num"><b>${i.qty}</b> ${esc(i.unit)}</span></li>`).join('')}</ul>
-    ${r.dest ? `<div class="small">📍 ${esc(r.dest)}</div>` : ''}${r.note ? `<div class="small">📝 ${esc(r.note)}</div>` : ''}
+  const mv = r.alloc && r.alloc.length ? r.alloc : null;
+  return `<div class="card"><div class="row"><b>${esc(thDate(r.date))}</b><span><span class="tag t-${r.type}">${TL[r.type]}</span> <span class="tag s-${r.status}">${SL[r.status] || r.status}</span></span></div>
+    <div class="small muted">${esc(r.requesterNick || r.requesterName)}${r.dest ? ' · ' + esc(r.dest) : ''}${r.status !== 'pending' && r.approverName ? ' · ' + (r.type === 'out' ? 'จ่ายโดย ' : 'รับคืนโดย ') + esc(r.approverName) : ''}</div>
+    <ul class="lines">${r.items.map((i, n) => `<li><span>${nm(i.name, i.model)}${mv ? '<br>' + mv.filter(a => a.idx === n).map(a => `<span class="loc">${esc(a.loc)}</span> ${a.qty}`).join(' ') : ''}</span><span class="num"><b>${i.qty}</b> ${esc(i.unit)}</span></li>`).join('')}</ul>
+    ${r.note ? `<div class="small">📝 ${esc(r.note)}</div>` : ''}
     ${r.condition ? `<div class="small" style="${r.condition === 'สมบูรณ์' ? '' : 'color:var(--red);font-weight:700'}">สภาพตอนรับคืน: ${esc(r.condition)}${r.conditionNote ? ' — ' + esc(r.conditionNote) : ''}</div>` : ''}
-    ${r.decidedBy && r.status === 'done' ? `<div class="small muted">${r.type === 'out' ? 'จ่ายของโดย' : 'รับคืนโดย'} ${esc(r.decidedBy)}</div>` : ''}
-    ${r.reason ? `<div class="small" style="color:var(--red)">${r.status === 'rejected' ? 'เหตุผล' : 'หมายเหตุคลัง'}: ${esc(r.reason)}</div>` : ''}
-    ${r.photoUrl ? `<a href="${esc(r.photoUrl)}" target="_blank" rel="noopener"><img class="photo" loading="lazy" src="${esc(thumb(r.photoUrl))}" alt="รูปถ่าย"></a>` : ''}${extra}</div>`;
+    ${r.reason ? `<div class="small" style="color:var(--red)">เหตุผล: ${esc(r.reason)}</div>` : ''}
+    ${[r.photoUrl, r.receivePhotoUrl].filter(Boolean).map(u => `<a href="${esc(u)}" target="_blank" rel="noopener"><img class="photo" loading="lazy" src="${esc(thumb(u))}" alt="รูปถ่าย"></a>`).join('')}${extra}</div>`;
 }
 
-/* ---------- ใบของฉัน ---------- */
 function renderMine() {
-  const n = MINE.filter(r => r.status === 'pending').length;
+  const n = MINE.reqs.filter(r => r.status === 'pending').length;
   $('#bdMine').textContent = n; show('#bdMine', n > 0);
-  $('#mineList').innerHTML = MINE.map(r => slip(r, r.status === 'pending' ? `<button class="btn b-no" style="margin-top:10px" data-cx="${esc(r.id)}">ยกเลิกคำขอ</button>` : '')).join('') || '<div class="empty">ยังไม่มีใบเบิก–คืน</div>';
+  const openIds = new Set((MINE.open || []).map(d => d.id));
+  $('#mineList').innerHTML = MINE.reqs.map(r => slip(r,
+    r.status === 'pending' ? `<button class="btn b-no" style="margin-top:10px" data-cx="${esc(r.id)}">ยกเลิกคำขอ</button>` :
+    r.type === 'out' && openIds.has(r.id) ? `<button class="btn b-pk" style="margin-top:10px" data-ret="${esc(r.id)}">ขอคืนจากใบนี้</button>` : '')).join('') || '<div class="empty">ยังไม่มีใบเบิก–คืน</div>';
   $('#mineList').querySelectorAll('[data-cx]').forEach(b => b.onclick = async () => {
     if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'กดอีกครั้งเพื่อยืนยันยกเลิก'; return; }
-    b.disabled = true; try { await api('cancel', { id: b.dataset.cx }); toast('ยกเลิกแล้ว'); loadMine(); } catch (e) { toast(e.message); b.disabled = false; }
+    b.disabled = true; try { await api('cancel', { id: b.dataset.cx }); toast('ยกเลิกแล้ว'); loadMine(); loadStock(); } catch (e) { toast(e.message); b.disabled = false; }
+  });
+  $('#mineList').querySelectorAll('[data-ret]').forEach(b => b.onclick = () => {
+    const d = MINE.open.find(x => x.id === b.dataset.ret); go('new', true); setType('in');
+    if (d && d.items.some(x => x.returnable > 0)) { retDoc = d; retQty = {}; d.items.forEach(x => { retQty[x.idx] = x.returnable; }); retPhoto = null; renderReturn(); }
   });
 }
 
-/* ---------- ผู้อนุมัติ / คลัง: เลือกชั้น + ถ่ายรูป ---------- */
-const DRAFT = {};   // id → { alloc: {idx: {loc: qty}}, extra: {idx: 'ชั้นใหม่'}, photo, cond, cnote }
-
+/* ---------- ผู้อนุมัติ / คลัง ---------- */
+const DRAFT = {};
 function prefill(r) {
-  const d = { alloc: {}, extra: {}, photo: null, cond: r.type === 'in' ? 'ok' : '', cnote: '' };
+  const d = { alloc: {}, extra: {}, photo: null, cond: 'ok', cnote: '' };
   r.items.forEach((it, i) => {
-    const s = stockOf(keyOf(it)), m = d.alloc[i] = {};
+    const s = stockOf(it.key || (it.sku || '#' + String(it.name).toLowerCase())), m = d.alloc[i] = {};
     let need = it.qty;
     if (r.type === 'out') {
-      (s ? [...s.locs].filter(l => l.onShelf > 0).sort((a, b) => b.onShelf - a.onShelf) : []).forEach(l => { if (need > 0) { const t = Math.min(need, l.onShelf); m[l.loc] = t; need = r3(need - t); } });
+      (s ? [...s.locs].filter(l => l.inStock > 0).sort((a, b) => b.inStock - a.inStock) : []).forEach(l => { if (need > 0) { const t = Math.min(need, l.inStock); m[l.loc] = t; need = r3(need - t); } });
     } else {
-      const from = s ? s.open.filter(o => o.requesterId === r.requesterId) : [];
-      from.forEach(o => { if (need > 0) { const t = Math.min(need, o.left); m[o.loc] = r3((m[o.loc] || 0) + t); need = r3(need - t); } });
-      if (need > 0 && s && s.locs[0]) m[s.locs[0].loc] = r3((m[s.locs[0].loc] || 0) + need);
+      const loc = (it.srcLocs && it.srcLocs[0]) || (s && s.locs[0] && s.locs[0].loc);
+      if (loc) m[loc] = need;
     }
   });
   return d;
 }
+const itemStock = it => stockOf(it.key || (String(it.sku || '').trim() || '#' + String(it.name || '').trim().toLowerCase()));
 
 function allocEditor(r, d) {
   return r.items.map((it, i) => {
-    const s = stockOf(keyOf(it)), m = d.alloc[i], locs = s ? s.locs : [];
-    const names = Array.from(new Set([...locs.map(l => l.loc), ...Object.keys(m)]));
+    const s = itemStock(it), m = d.alloc[i], locs = s ? s.locs : [];
+    const names = Array.from(new Set([...locs.map(l => l.loc), ...(it.srcLocs || []), ...Object.keys(m)]));
     const sum = r3(Object.values(m).reduce((a, b) => a + (+b || 0), 0));
-    return `<div class="al"><div class="row"><b>${esc(it.name)}</b><span class="num ${sum === it.qty ? 'okc' : 'warn'}">${sum} / ${it.qty} ${esc(it.unit)}</span></div>
+    return `<div class="al"><div class="row"><b>${nm(it.name, it.model)}</b><span class="num ${sum === it.qty ? 'okc' : 'warn'}">${sum} / ${it.qty} ${esc(it.unit)}</span></div>
       <div class="small muted">${r.type === 'out' ? 'หยิบจากชั้นไหน กี่ชิ้น' : 'เก็บเข้าชั้นไหน กี่ชิ้น'}</div>
-      ${names.map(ln => { const l = locs.find(x => x.loc === ln); const max = r.type === 'out' && l && l.onShelf !== null ? l.onShelf : '';
-        return `<div class="alr"><span><span class="loc">${esc(ln)}</span> <span class="small muted">${l ? (r.type === 'out' ? 'เหลือ ' + (l.onShelf ?? '–') : 'บนชั้น ' + (l.onShelf ?? '–')) : 'ชั้นใหม่'}</span></span>
+      ${names.map(ln => { const l = locs.find(x => x.loc === ln), max = r.type === 'out' ? (l ? l.inStock : 0) : '';
+        return `<div class="alr"><span><span class="loc">${esc(ln)}</span> <span class="small muted">${l ? 'ในสต็อก ' + l.inStock : 'ชั้นใหม่'}${(it.srcLocs || []).includes(ln) ? ' · ชั้นเดิม' : ''}</span></span>
           <span class="st"><button type="button" data-d="-1" data-i="${i}" data-l="${esc(ln)}">−</button><b>${m[ln] || 0}</b><button type="button" data-d="1" data-i="${i}" data-l="${esc(ln)}" data-max="${max}">+</button></span></div>`; }).join('')}
-      ${r.type === 'in' || !locs.length ? `<div class="alr"><input placeholder="ชั้นอื่น เช่น F5" data-new="${i}" value="${esc(d.extra[i] || '')}" style="min-height:44px"><button type="button" class="b-soft addl" data-addl="${i}">เพิ่มชั้น</button></div>` : ''}</div>`;
+      ${r.type === 'in' ? `<div class="alr"><input placeholder="ชั้นอื่น เช่น F5" data-new="${i}" value="${esc(d.extra[i] || '')}" style="min-height:46px"><button type="button" class="addl" data-addl="${i}">เพิ่มชั้น</button></div>` : ''}</div>`;
   }).join('');
 }
 
 function workCard(r) {
-  const d = DRAFT[r.id] || (DRAFT[r.id] = prefill(r));
-  const isIn = r.type === 'in';
-  return slip({ ...r, photoUrl: '' }, `<div class="work" data-w="${esc(r.id)}">
+  const d = DRAFT[r.id] || (DRAFT[r.id] = prefill(r)), isIn = r.type === 'in';
+  const needPhoto = !isIn || d.cond !== 'ok';
+  return slip(r, `<div class="work" data-w="${esc(r.id)}">
     ${allocEditor(r, d)}
     ${isIn ? `<label>สภาพของที่รับคืน</label><div class="chips">${Object.entries(COND).map(([k, t]) => `<button type="button" class="chip${d.cond === k ? ' on' : ''}${k !== 'ok' ? ' bad' : ''}" data-cond="${k}">${t}</button>`).join('')}</div>
-      <textarea data-cnote placeholder="${d.cond === 'ok' ? 'หมายเหตุ (ถ้ามี)' : 'ระบุรายละเอียด เช่น ฝาครอบแตก, ขาดอะแดปเตอร์ * จำเป็น'}">${esc(d.cnote)}</textarea>` : ''}
-    <button type="button" class="btn ${d.photo ? 'b-soft' : 'b-pk'}" style="margin-top:12px" data-snap>${d.photo ? '📷 ถ่ายใหม่' : isIn ? '📷 ถ่ายรูปของที่เก็บเข้าชั้น' : '📷 ถ่ายรูปของที่จ่าย'}</button>
-    ${d.photo ? `<img class="photo" src="${d.photo}" alt="รูปที่ถ่าย">` : ''}
-    <div class="two"><button class="btn b-em" data-ok${d.photo ? '' : ' disabled'}>${isIn ? '✓ รับคืนเข้าชั้น' : '✓ อนุมัติ · จ่ายของ'}</button><button class="btn b-no" data-no>ไม่อนุมัติ</button></div>
+      ${d.cond !== 'ok' ? `<textarea data-cnote placeholder="ระบุรายละเอียด เช่น ฝาครอบแตก, ขาดอะแดปเตอร์ *">${esc(d.cnote)}</textarea>` : ''}` : ''}
+    ${needPhoto ? `<button type="button" class="btn ${d.photo ? 'b-soft' : 'b-pk'}" style="margin-top:12px" data-snap>${d.photo ? '📷 ถ่ายใหม่' : isIn ? '📷 ถ่ายรูปความเสียหาย *' : '📷 ถ่ายรูปของที่จ่าย *'}</button>${d.photo ? `<img class="photo" src="${d.photo}" alt="">` : ''}` : ''}
+    <div class="two"><button class="btn b-em" data-ok${needPhoto && !d.photo ? ' disabled' : ''}>${isIn ? '✓ รับคืนเข้าชั้น' : '✓ อนุมัติ · จ่ายของ'}</button><button class="btn b-no" data-no>ไม่อนุมัติ</button></div>
     <div class="rj hidden"><textarea placeholder="เหตุผลที่ไม่อนุมัติ"></textarea><button class="btn b-no" style="margin-top:8px" data-rjgo>ยืนยันไม่อนุมัติ</button></div></div>`);
 }
 
 function renderPending() {
-  const mine = PEND.filter(r => r.approverId === ME.userId), others = PEND.filter(r => r.approverId !== ME.userId);
-  $('#bdAppr').textContent = mine.length; show('#bdAppr', mine.length > 0);
+  $('#bdAppr').textContent = PEND.length; show('#bdAppr', PEND.length > 0);
   Object.keys(DRAFT).forEach(id => { if (!PEND.some(r => r.id === id)) delete DRAFT[id]; });
-  $('#apprList').innerHTML = (mine.length ? mine.map(workCard).join('') : '<div class="empty">ไม่มีคำขอที่ส่งถึงคุณ 🎉</div>') +
-    (others.length ? `<h2 style="font-size:16px" class="muted">คำขอที่ส่งถึงคนอื่น</h2>${others.map(workCard).join('')}` : '');
+  $('#apprList').innerHTML = PEND.length ? PEND.map(workCard).join('') : '<div class="empty">ไม่มีรายการรอดำเนินการ 🎉</div>';
 }
-
-function rerender(id) {
-  const r = PEND.find(x => x.id === id), el = $('#apprList').querySelector(`[data-w="${CSS.escape(id)}"]`)?.closest('.card');
-  if (r && el) el.outerHTML = workCard(r);
-}
+function rerender(id) { const r = PEND.find(x => x.id === id), el = $('#apprList').querySelector(`[data-w="${CSS.escape(id)}"]`)?.closest('.card'); if (r && el) el.outerHTML = workCard(r); }
 
 $('#apprList').addEventListener('input', e => {
   const w = e.target.closest('[data-w]'); if (!w) return; const d = DRAFT[w.dataset.w];
   if (e.target.matches('[data-cnote]')) d.cnote = e.target.value;
   if (e.target.matches('[data-new]')) d.extra[e.target.dataset.new] = e.target.value;
 });
-$('#apprList').addEventListener('click', async e => {
+$('#apprList').addEventListener('click', e => {
   const w = e.target.closest('[data-w]'); if (!w) return;
   const id = w.dataset.w, r = PEND.find(x => x.id === id), d = DRAFT[id], t = e.target.closest('button'); if (!t || !r) return;
   if (t.dataset.d) {
     const i = +t.dataset.i, m = d.alloc[i], cur = m[t.dataset.l] || 0, max = t.dataset.max === '' || t.dataset.max === undefined ? Infinity : +t.dataset.max;
     const sum = Object.values(m).reduce((a, b) => a + b, 0), nv = cur + (+t.dataset.d);
-    if (nv < 0) return; if (+t.dataset.d > 0 && (nv > max || sum + 1 > r.items[i].qty)) return toast(nv > max ? 'ชั้นนี้ของไม่พอ' : 'ครบจำนวนที่ขอแล้ว');
-    if (nv === 0 && r.type === 'in' && !(stockOf(keyOf(r.items[i]))?.locs || []).some(l => l.loc === t.dataset.l)) delete m[t.dataset.l]; else m[t.dataset.l] = nv;
-    return rerender(id);
+    if (nv < 0) return; if (+t.dataset.d > 0 && (nv > max || sum + 1 > r.items[i].qty)) return toast(nv > max ? 'ชั้นนี้มีไม่พอ' : 'ครบจำนวนแล้ว');
+    m[t.dataset.l] = nv; return rerender(id);
   }
-  if (t.dataset.addl !== undefined) {
-    const i = +t.dataset.addl, ln = (d.extra[i] || '').trim().toUpperCase(); if (!ln) return toast('พิมพ์ชื่อชั้นก่อน');
-    d.alloc[i][ln] = d.alloc[i][ln] || 0; d.extra[i] = ''; return rerender(id);
-  }
-  if (t.dataset.cond) { d.cond = t.dataset.cond; return rerender(id); }
+  if (t.dataset.addl !== undefined) { const i = +t.dataset.addl, ln = (d.extra[i] || '').trim().toUpperCase(); if (!ln) return toast('พิมพ์ชื่อชั้นก่อน'); d.alloc[i][ln] = d.alloc[i][ln] || 0; d.extra[i] = ''; return rerender(id); }
+  if (t.dataset.cond) { d.cond = t.dataset.cond; if (d.cond === 'ok') d.photo = null; return rerender(id); }
   if (t.dataset.snap !== undefined) {
-    const sumTxt = r.items.map((it, i) => it.name + ' ' + Object.entries(d.alloc[i]).filter(([, q]) => q > 0).map(([l, q]) => l + '×' + q).join(' ')).join(', ');
-    return snap([(r.type === 'out' ? 'จ่ายของ ' : 'รับคืน ') + r.id + ' · ' + r.requesterName, sumTxt], p => { d.photo = p; rerender(id); });
+    const head = r.type === 'out' ? 'ผู้เบิก: ' + (r.requesterNick || r.requesterName) : 'คืนโดย: ' + (r.requesterNick || r.requesterName) + ' · ' + COND[d.cond];
+    return snap([head, ...r.items.map((it, i) => '• ' + it.name + ' × ' + r3(Object.values(d.alloc[i]).reduce((a, b) => a + b, 0)) + ' ' + it.unit)], p => { d.photo = p; rerender(id); });
   }
   if (t.dataset.no !== undefined) return w.querySelector('.rj').classList.remove('hidden');
   if (t.dataset.rjgo !== undefined) return decide(id, { status: 'rejected', reason: w.querySelector('.rj textarea').value }, t);
@@ -473,35 +531,96 @@ $('#apprList').addEventListener('click', async e => {
     const alloc = r.items.flatMap((it, i) => Object.entries(d.alloc[i]).filter(([, q]) => q > 0).map(([loc, qty]) => ({ idx: i, loc, qty })));
     if (!alloc.length) return toast('ระบุชั้นและจำนวนก่อน');
     const short = r.items.filter((it, i) => Object.values(d.alloc[i]).reduce((a, b) => a + b, 0) < it.qty);
-    if (short.length && t.dataset.sure !== '1') { t.dataset.sure = '1'; t.textContent = `ไม่ครบ ${short.length} รายการ · กดอีกครั้งเพื่อยืนยัน`; return; }
-    if (r.type === 'in' && d.cond !== 'ok' && !d.cnote.trim()) return toast('ระบุรายละเอียดสภาพที่ไม่สมบูรณ์');
+    if (short.length && t.dataset.sure !== '1') { t.dataset.sure = '1'; t.textContent = `ไม่ครบ ${short.length} รายการ · กดอีกครั้ง`; return; }
+    if (r.type === 'in' && d.cond !== 'ok' && !d.cnote.trim()) return toast('ระบุรายละเอียดของที่ไม่สมบูรณ์');
     return decide(id, { status: 'approved', alloc, photo: d.photo, condition: d.cond, conditionNote: d.cnote }, t);
   }
 });
-
 async function decide(id, body, b) {
   b.disabled = true; const txt = b.textContent; b.textContent = 'กำลังบันทึก…';
-  try { await api('decide', { id, ...body }); delete DRAFT[id]; toast(body.status === 'approved' ? 'บันทึกเรียบร้อย ✅' : 'บันทึกไม่อนุมัติแล้ว'); loadPending(); loadStock(); }
+  try { await api('decide', { id, ...body }); delete DRAFT[id]; toast(body.status === 'approved' ? 'บันทึกเรียบร้อย ✅' : 'บันทึกไม่อนุมัติแล้ว'); loadPending(); loadStock(); HIST = null; }
   catch (e) { toast(e.message); b.disabled = false; b.textContent = txt; }
 }
 
-/* ---------- สต็อก ---------- */
+/* ---------- สต็อก (ชั้นแสดงเมื่อจิ้ม) ---------- */
 function renderStock() {
   const q = $('#sq').value.trim().toLowerCase(), only = $('#sOut').checked;
-  const rows = STOCK.filter(s => (!only || s.outside > 0) && (!q || [s.sku, s.name, ...s.locs.map(l => l.loc), ...s.open.map(o => o.requesterName + ' ' + (o.dest || '') + ' ' + (o.note || ''))].join(' ').toLowerCase().includes(q)))
-    .sort((a, b) => (b.outside > 0) - (a.outside > 0) || String(a.sku || a.name).localeCompare(String(b.sku || b.name), 'th'));
-  $('#stockList').innerHTML = rows.slice(0, 300).map(s => `<details class="srow${s.outside ? ' out' : ''}"><summary><span><b>${esc(s.name)}</b><br><span class="small muted">${esc(s.sku)}</span><br>${s.locs.map(l => `<span class="lc${l.outside ? ' lack' : ''}"><b>${esc(l.loc)}</b> ${l.file === null ? (l.onShelf ?? '–') : l.onShelf + '/' + l.file}</span>`).join('')}</span>
-      <span class="big ${s.outside ? 'pinkt' : 'muted'}">${s.outside || '–'}<small>นอกชั้น</small></span><span class="big">${inFile(s) ? shelfTotal(s) : '–'}<small>บนชั้น</small></span></summary>
-      ${s.open.length ? `<div class="open">${s.open.map(o => `<div><b>${o.left} ${esc(o.unit || s.unit || '')}</b> อยู่กับ <b>${esc(o.requesterName)}</b> · หยิบจาก <span class="loc">${esc(o.loc)}</span><br><span class="small muted">เบิก ${esc(thDate(o.date))} · ${esc(o.id)}${o.handledBy ? ' · จ่ายโดย ' + esc(o.handledBy) : ''}</span>${o.dest ? `<br>📍 ${esc(o.dest)}` : ''}${o.note ? `<br>📝 ${esc(o.note)}` : ''}${o.photoUrl ? `<br><a href="${esc(o.photoUrl)}" target="_blank" rel="noopener">ดูรูปตอนจ่ายของ</a>` : ''}</div>`).join('')}</div>` : '<div class="open muted">อยู่บนชั้นครบ ไม่มีของค้างคืน</div>'}${s.reserved ? `<div class="small muted" style="margin:-6px 0 12px">มีคำขอเบิกรอดำเนินการ ${s.reserved} ${esc(s.unit || '')}</div>` : ''}</details>`).join('')
+  const rows = STOCK.filter(s => (!only || s.borrowed > 0) && (!q || [s.sku, s.name, s.model, ...s.locs.map(l => l.loc), ...s.open.map(o => o.requesterNick + ' ' + o.requesterName + ' ' + (o.dest || ''))].join(' ').toLowerCase().includes(q)))
+    .sort((a, b) => (b.borrowed > 0) - (a.borrowed > 0) || String(a.name).localeCompare(String(b.name), 'th'));
+  $('#stockList').innerHTML = rows.slice(0, 300).map(s => `<details class="srow${s.borrowed ? ' out' : ''}" data-k="${esc(s.key)}"><summary>${img(s)}<span><b>${esc(s.name)}</b><br><span class="small muted">${esc(s.model || '')}${s.model && s.sku ? ' · ' : ''}${esc(s.sku)}</span></span>
+      <span class="big ${s.borrowed ? 'coral' : 'muted'}">${s.borrowed || '–'}<small>ยืม</small></span><span class="big">${s.inStock}<small>ในสต็อก</small></span></summary>
+      <div class="det"><h4>อยู่ชั้นไหนบ้าง</h4>${s.locs.filter(l => l.inStock).map(l => `<span class="loc" style="margin:4px 6px 0 0">${esc(l.loc)} · ${l.inStock}</span>`).join('') || '<span class="muted">ไม่มีของบนชั้น</span>'}
+      ${s.reserved ? `<div class="small muted" style="margin-top:6px">มีคำขอรอจ่าย ${s.reserved} ${esc(s.unit || '')}</div>` : ''}
+      ${s.open.length ? `<h4>คนที่ยืมอยู่</h4>` + s.open.map(o => `<div class="ln"><b>${esc(o.requesterNick)}</b> ยืม <b>${o.left}</b> ${esc(o.unit || s.unit || '')} · ${esc(thDate(o.date))}<br><span class="small muted">${esc(o.dest || '')}${o.note ? ' · ' + esc(o.note) : ''} · หยิบจาก ${o.locs.map(esc).join(', ')}${o.approverName ? ' · จ่ายโดย ' + esc(o.approverName) : ''}</span>${o.photoUrl ? ` · <a class="small" href="${esc(o.photoUrl)}" target="_blank" rel="noopener">ดูรูป</a>` : ''}</div>`).join('') : ''}
+      ${isAdmin() && s.inFile ? `<div class="chips" style="margin-top:10px"><button class="mini" data-mv="${esc(s.key)}">⇄ โอนย้ายชั้น</button><button class="mini" data-pic="${esc(s.key)}">📷 รูปสินค้า</button></div>` : ''}</div></details>`).join('')
     || `<div class="empty">${STOCK.length ? 'ไม่พบรายการ' : 'ยังไม่มีข้อมูลในชีต Stock'}</div>`;
 }
 $('#sq').addEventListener('input', renderStock); $('#sOut').addEventListener('change', renderStock);
+$('#stockList').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.mv) transferSheet(stockOf(b.dataset.mv));
+  if (b.dataset.pic) { const s = stockOf(b.dataset.pic); snap(null, async p => { toast('กำลังอัปโหลดรูป…'); try { await api('setImage', { key: s.key, photo: p }); toast('บันทึกรูปสินค้าแล้ว ✅'); loadStock(); } catch (err) { toast(err.message); } }); }
+});
 
-/* ---------- ผู้ใช้ (แอดมิน) ---------- */
+function closeSheet() { show('#sheet', false); }
+$('#sheet').addEventListener('click', e => { if (e.target.id === 'sheet') closeSheet(); });
+function transferSheet(s) {
+  const from = s.locs.filter(l => l.inStock > 0);
+  if (!from.length) return toast('ไม่มีของบนชั้นให้โอนย้าย');
+  $('#sheetBody').innerHTML = `<div class="prod">${img(s)}<span><b class="pf">โอนย้ายชั้น</b><br>${nm(s.name, s.model)}</span></div>
+    <label for="tFrom">จากชั้น</label><select id="tFrom">${from.map(l => `<option value="${esc(l.loc)}">${esc(l.loc)} (มี ${l.inStock})</option>`).join('')}</select>
+    <label for="tTo">ไปชั้น</label><input id="tTo" list="tLocs" placeholder="เช่น F2"><datalist id="tLocs">${[...new Set(STOCK.flatMap(x => x.locs.map(l => l.loc)))].sort().map(l => `<option value="${esc(l)}">`).join('')}</datalist>
+    <label for="tQty">จำนวน</label><input id="tQty" type="number" inputmode="numeric" min="1" value="1">
+    <label for="tNote">หมายเหตุ</label><input id="tNote">
+    <div class="two"><button class="btn b-em" id="tGo">ยืนยันโอนย้าย</button><button class="btn b-soft" id="tCancel">ยกเลิก</button></div>`;
+  show('#sheet', true);
+  $('#tCancel').onclick = closeSheet;
+  $('#tGo').onclick = async () => {
+    const b = $('#tGo'); b.disabled = true;
+    try { await api('transfer', { key: s.key, from: $('#tFrom').value, to: $('#tTo').value, qty: +$('#tQty').value, note: $('#tNote').value }); closeSheet(); toast('โอนย้ายแล้ว ✅'); HIST = null; loadStock(); }
+    catch (e) { toast(e.message); b.disabled = false; }
+  };
+}
+
+/* ---------- ประวัติ (ผู้อนุมัติ / แอดมิน) ---------- */
+let hType = '';
+async function loadHistory() { try { HIST = await api('history'); renderHistory(); } catch (e) { toast(e.message); } }
+function histRows() {
+  const out = [];
+  (HIST?.reqs || []).forEach(r => {
+    const mv = r.status === 'done' && r.alloc.length ? r.alloc : r.items.map((i, idx) => ({ ...i, idx, loc: '' }));
+    mv.forEach(a => { const it = r.items[a.idx] || a; out.push({ t: r.status === 'rejected' ? 'rejected' : r.type, at: r.decidedAt || r.createdAt, date: r.date, name: it.name, model: it.model, sku: it.sku, qty: a.qty, unit: it.unit, loc: a.loc, who: r.requesterNick || r.requesterName, full: r.requesterName, by: r.approverName || r.decidedBy, dest: r.dest, note: r.note, cond: r.condition, cnote: r.conditionNote, reason: r.reason, photo: r.photoUrl }); });
+  });
+  (HIST?.transfers || []).forEach(m => out.push({ t: 'move', at: m.createdAt, date: m.date, name: m.name, model: m.model, sku: m.sku, qty: m.qty, unit: m.unit, loc: m.from + ' → ' + m.to, who: m.by, by: m.by, note: m.note }));
+  return out.sort((a, b) => b.at - a.at);
+}
+function renderHistory() {
+  if (!HIST) return;
+  const q = $('#hq').value.trim().toLowerCase();
+  const rows = histRows().filter(x => (!hType || x.t === hType) && (!q || [x.name, x.model, x.sku, x.who, x.full, x.by, x.dest, x.note].join(' ').toLowerCase().includes(q)));
+  $('#histList').innerHTML = rows.slice(0, 300).map(x => `<div class="hrow"><div class="row"><span>${nm(x.name, x.model)}</span><span class="num"><span class="tag ${x.t === 'rejected' ? 's-rejected' : 't-' + x.t}">${x.t === 'rejected' ? 'ไม่อนุมัติ' : TL[x.t]}</span> <b>${x.qty}</b> ${esc(x.unit || '')}</span></div>
+    <div class="small muted">${esc(thTime(x.at))} · ${x.t === 'move' ? 'โดย ' + esc(x.by) : `<b style="color:var(--ink)">${esc(x.who)}</b>${x.by ? ' · ' + (x.t === 'in' ? 'รับคืนโดย ' : x.t === 'out' ? 'อนุมัติโดย ' : 'โดย ') + esc(x.by) : ''}`}${x.loc ? ` · <span class="loc">${esc(x.loc)}</span>` : ''}${x.dest ? ' · ' + esc(x.dest) : ''}${x.cond && x.cond !== 'สมบูรณ์' ? ` · <span style="color:var(--red)">${esc(x.cond)}${x.cnote ? ': ' + esc(x.cnote) : ''}</span>` : ''}${x.reason ? ' · ' + esc(x.reason) : ''}${x.photo ? ` · <a href="${esc(x.photo)}" target="_blank" rel="noopener">รูป</a>` : ''}</div></div>`).join('') || '<div class="empty">ไม่พบประวัติ</div>';
+}
+$('#hq').addEventListener('input', renderHistory);
+$('#hType').addEventListener('click', e => { const b = e.target.closest('[data-h]'); if (!b) return; hType = b.dataset.h; $('#hType').querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x === b)); renderHistory(); });
+
+/* ---------- ตั้งค่า (แอดมิน) ---------- */
+async function loadAdmin() { renderOpts(); loadUsers(); }
+function renderOpts() {
+  const one = (t, el) => { $(el).innerHTML = OPT[t].map(v => `<span class="opt">${esc(v)}<button data-rmopt="${t}" data-v="${esc(v)}" aria-label="ลบ">×</button></span>`).join('') || '<span class="muted small">ยังไม่มีตัวเลือก</span>'; };
+  one('team', '#optTeam'); one('dest', '#optDest');
+}
+$('#v-admin').addEventListener('click', async e => {
+  const b = e.target.closest('button'); if (!b) return;
+  try {
+    if (b.dataset.addopt) { const inp = b.dataset.addopt === 'team' ? '#newTeam' : '#newDest'; OPT = await api('addOption', { type: b.dataset.addopt, value: $(inp).value }); $(inp).value = ''; renderOpts(); toast('เพิ่มแล้ว'); }
+    if (b.dataset.rmopt) { if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'ลบ?'; return; } OPT = await api('removeOption', { type: b.dataset.rmopt, value: b.dataset.v }); renderOpts(); }
+  } catch (err) { toast(err.message); }
+});
 async function loadUsers() {
   try {
     const us = (await api('users')).sort((a, b) => (a.status === 'pending' ? 0 : 1) - (b.status === 'pending' ? 0 : 1));
-    $('#userList').innerHTML = us.map(u => `<div class="card${u.status === 'pending' ? ' hl' : ''}"><div class="row"><span><b>${esc(u.fullName)}</b><br><span class="small muted">LINE: ${esc(u.lineName)} · ${esc(u.empCode || '-')} · ${esc(u.team || '-')}</span></span><span class="tag s-${u.status === 'active' ? 'done' : u.status === 'pending' ? 'pending' : 'rejected'}">${({active:'ใช้งาน',pending:'รอยืนยัน',disabled:'ปิดใช้งาน'})[u.status] || u.status}</span></div>
+    $('#userList').innerHTML = us.map(u => `<div class="card${u.status === 'pending' ? ' hl' : ''}"><div class="row"><span class="prod">${u.picture ? `<img class="th" src="${esc(u.picture)}" alt="">` : ''}<span><b>${esc(u.nickname || '-')}</b> <span class="muted">${esc(u.fullName)}</span><br><span class="small muted">LINE: ${esc(u.lineName)} · ${esc(u.team || '-')}</span></span></span><span class="tag s-${u.status === 'active' ? 'done' : u.status === 'pending' ? 'pending' : 'rejected'}">${({active:'ใช้งาน',pending:'รอยืนยัน',disabled:'ปิดใช้งาน'})[u.status] || u.status}</span></div>
       <div class="two" style="grid-template-columns:1fr 1fr"><select data-role="${esc(u.userId)}"><option value="sales"${u.role === 'sales' ? ' selected' : ''}>ผู้เบิก</option><option value="approver"${u.role === 'approver' ? ' selected' : ''}>ผู้อนุมัติ / คลัง</option><option value="admin"${u.role === 'admin' ? ' selected' : ''}>แอดมิน</option></select>
       ${u.status === 'active' ? `<button class="btn b-no" data-st="disabled" data-u="${esc(u.userId)}">ปิดใช้งาน</button>` : `<button class="btn b-em" data-st="active" data-u="${esc(u.userId)}">ยืนยันสิทธิ์</button>`}</div></div>`).join('') || '<div class="empty">ยังไม่มีผู้ใช้</div>';
     $('#userList').querySelectorAll('[data-role]').forEach(s => s.onchange = () => setUser({ userId: s.dataset.role, role: s.value }));
@@ -509,8 +628,6 @@ async function loadUsers() {
   } catch (e) { toast(e.message); }
 }
 async function setUser(p) { try { await api('setUser', p); toast('บันทึกแล้ว'); loadUsers(); } catch (e) { toast(e.message); loadUsers(); } }
-
-renderCart();
 }
 </script>
 </body>
