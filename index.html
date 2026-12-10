@@ -178,8 +178,9 @@ ul.lines li{display:flex;justify-content:space-between;gap:8px;padding:7px 0;bor
 {
 /* ======== ตั้งค่า (แก้ 2 บรรทัดนี้) ======== */
 const LIFF_ID = '2013114934-ct2H0zv6';
-const API_URL = 'https://script.google.com/macros/s/AKfycbxfCpT5UdCHsDXTlX8Zwrxe1-VhyRbJsyJ02q7jrjG2b_YXPZvDpDWvO-s3X249dKwzbA/exec';
+const API_URL = 'https://script.googleusercontent.com/macros/echo?user_content_key=AUkAhnT86DPN68Dz1aDKiIsvKA0hFfx6xZlFTZ5i4Ok0d3XaL5ALXTV6l60_trLcY-OA4llNK9jpBel0Ng9Q1mi3EQ27EpQX5cRjW4xupyCTI8090nmQ5F4OjrW82licLBvcIgXG4f_IbImANH35c939oNgmEQ3Hgtx7PH1mHKhBuGpGcplowsPGbWhvQOHoTTRBAYNtUakzmhw9k3xbRym_XlLJGn4nRj59IZ9xeiEQ72siZvcPHxifUxD0xwVfs5fU0HUtGx5JUTQ1HHmL4_EuB2w9NaChHg&lib=M2k8obuDZLXb8_NgVMzF8YuKUz4Thg06H';
 /* ========================================== */
+const APP_VERSION = 2;
 
 const $ = s => document.querySelector(s);
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -239,6 +240,7 @@ async function api(action, body = {}) {
     $('#loadMsg').textContent = 'กำลังโหลดข้อมูล…';
     const r = await api('me');
     store.set('relogin', 0);
+    if (r.version !== APP_VERSION) throw new Error(`หลังบ้าน (Apps Script) ยังเป็นเวอร์ชันเก่า — ต้องการ v${APP_VERSION} แต่ได้ ${r.version ? 'v' + r.version : 'v1'} · ให้แอดมิน Deploy เวอร์ชันใหม่ (จัดการการทำให้ใช้งานได้ → แก้ไข → เวอร์ชันใหม่)`);
     PROFILE = r.profile; OPT = r.options || OPT;
     if (!r.user) return showReg();
     if (r.user.status !== 'active') { show('#loading', false); show('#wait', true); if (r.user.status === 'disabled') $('#waitMsg').textContent = 'บัญชีนี้ถูกปิดการใช้งาน ติดต่อแอดมิน'; return; }
@@ -270,7 +272,7 @@ function showReg() {
 function startApp() {
   show('#loading', false); show('#app', true);
   $('#mePic').src = PROFILE.picture || ''; $('#meName').textContent = ME.nickname || ME.fullName;
-  $('#meRole').textContent = ({sales:'ผู้เบิก', approver:'ผู้อนุมัติ / คลัง', admin:'แอดมิน'}[ME.role] || '') + (ME.team ? ' · ' + ME.team : '');
+  $('#meRole').textContent = ({sales:'ผู้เบิก', approver:'ผู้อนุมัติ / คลัง', admin:'แอดมิน'}[ME.role] || '') + (ME.team ? ' · ' + ME.team : '') + ' · v' + APP_VERSION;
   show('#navAppr', isAppr()); show('#navHist', isAppr()); show('#navAdmin', isAdmin());
   document.querySelectorAll('#nav button').forEach(b => b.onclick = () => go(b.dataset.v));
   const p = new URLSearchParams(location.search).get('p');
@@ -545,6 +547,7 @@ async function decide(id, body, b) {
 /* ---------- สต็อก (ชั้นแสดงเมื่อจิ้ม) ---------- */
 function renderStock() {
   const q = $('#sq').value.trim().toLowerCase(), only = $('#sOut').checked;
+  STOCK = STOCK.map(s => ({ ...s, inStock: +s.inStock || 0, borrowed: +s.borrowed || 0, reserved: +s.reserved || 0, available: +s.available || 0, locs: (s.locs || []).map(l => ({ ...l, inStock: +l.inStock || 0 })), open: s.open || [] }));
   const rows = STOCK.filter(s => (!only || s.borrowed > 0) && (!q || [s.sku, s.name, s.model, ...s.locs.map(l => l.loc), ...s.open.map(o => o.requesterNick + ' ' + o.requesterName + ' ' + (o.dest || ''))].join(' ').toLowerCase().includes(q)))
     .sort((a, b) => (b.borrowed > 0) - (a.borrowed > 0) || String(a.name).localeCompare(String(b.name), 'th'));
   $('#stockList').innerHTML = rows.slice(0, 300).map(s => `<details class="srow${s.borrowed ? ' out' : ''}" data-k="${esc(s.key)}"><summary>${img(s)}<span><b>${esc(s.name)}</b><br><span class="small muted">${esc(s.model || '')}${s.model && s.sku ? ' · ' : ''}${esc(s.sku)}</span></span>
